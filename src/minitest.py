@@ -1,5 +1,5 @@
 import pygame
-
+pygame.font.init()
 pygame.init()
 screen = pygame.display.set_mode((800,800))
 
@@ -13,7 +13,8 @@ ApplePos = [200,300]
 BananaPos = [100,100]
 AppleMaskImg = appleMask.to_surface()
 bananaMaskImg = bananaMask.to_surface()
-
+FontTest = pygame.font.Font(r"ASSET\Fonttest-Regular.ttf",40)
+FontText = FontTest.render("ABCDEFGHIJKLONPQRSTUVWXYZ",True,"WHITE","GREEN")
 run = True
 while run:
     for event in pygame.event.get():
@@ -48,6 +49,7 @@ while run:
     screen.fill("BLACK")
     screen.blit(bananaMaskImg,(BananaPos[0],BananaPos[1]))
     screen.blit(AppleMaskImg,(ApplePos[0],ApplePos[1]))
+    screen.blit(FontText,(0,0))
 
     pygame.display.flip()
 pygame.quit()

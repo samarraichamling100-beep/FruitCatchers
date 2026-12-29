@@ -13,7 +13,12 @@ BLUE = (0,0,255)
 class STYLE:
     def __init__(self):
         self.background_img = pygame.image.load(r"ASSET\background.png")
+        self.lifeImg        = pygame.image.load(r"ASSET\life.png")
+        self.lifes = 3
 
+    def draw_UI(self):
+        for i in range(self.lifes):
+            screen.blit(self.lifeImg,(i * 40,20))
 
 class FRUIT:
     def __init__(self):
@@ -31,6 +36,7 @@ class FRUIT:
         self.CurrentFruitMask = pygame.mask.Mask((0,0),False)
         self.randomfruit = ""
         self.gravity  = 6
+        self.remove_life = False
         self.choose_random_fruit(self.fruits)
     @staticmethod
     def choose_random_fruit(fruits):
@@ -38,7 +44,6 @@ class FRUIT:
         randomfruit = random.choice(fruits)
         CurrentFruitRectX,CurrentFruitRectY = random.randint(0,screenwidth - 50),random.randint(0,100)
         return randomfruit,CurrentFruitRectX,CurrentFruitRectY 
-
     def draw_apple(self):
         if(self.randomfruit == "apple"):
             self.CurrentFruitMask = self.appleMask
@@ -53,8 +58,9 @@ class FRUIT:
     def move_apple(self):
         self.CurrentFruitRect.y += self.gravity
         if(self.CurrentFruitRect.y > screenheight):
+            print("fruit y collision detected")
             self.randomfruit,self.CurrentFruitRect.x,self.CurrentFruitRect.y = self.choose_random_fruit(self.fruits)
-
+            self.remove_life = True
 class BASKET:
     def __init__(self):
         self.basketImg = pygame.image.load(r"ASSET\basket.png")
@@ -92,11 +98,15 @@ while run:
             run = False
         elif basket.check_basket_collision(fruit.CurrentFruitMask,fruit.CurrentFruitRect):
             fruit.randomfruit,fruit.CurrentFruitRect.x,fruit.CurrentFruitRect.y = fruit.choose_random_fruit(fruit.fruits)
-
+    if fruit.remove_life:
+        print("removing life")
+        style.lifes -= 1
+        fruit.remove_life = False
     screen.fill((0,0,0))
     screen.blit(style.background_img,(0,0))
     clock.tick(fps)
     fruit.draw_apple()
+    style.draw_UI()
     fruit.move_apple()
     basket.draw_basket()
     basket.move_basket()
